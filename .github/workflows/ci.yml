@@ -52,7 +52,8 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
-      - uses: dtolnay/install@cargo-docs-rs
+      - name: Install cargo-docs-rs
+        run: cargo install --git https://github.com/syphar/cargo-docs-rs.git --rev 9859937a8454699f8891167a7881c989678f40bf --locked
       
       - run: cargo docs-rs
 
